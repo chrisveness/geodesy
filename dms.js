@@ -176,9 +176,9 @@ class Dms {
      *   const lat = Dms.toLat(-3.62, 'dms'); // 3°37′12″S
      */
     static toLat(deg, format, dp) {
-        deg = Dms.wrap90(deg);
-        const lat = Dms.toDms(deg, format, dp);
-        return lat===null ? '–' : lat.slice(1) + Dms.separator + (deg<0 ? 'S' : 'N');  // knock off initial '0' for lat!
+        const degWrap = Dms.wrap90(deg);
+        const lat = Dms.toDms(degWrap, format, dp);
+        return lat===null ? '–' : lat.slice(1) + Dms.separator + (degWrap<0 ? 'S' : 'N');  // knock off initial '0' for lat!
     }
 
 
@@ -194,9 +194,9 @@ class Dms {
      *   const lon = Dms.toLon(-3.62, 'dms'); // 3°37′12″W
      */
     static toLon(deg, format, dp) {
-        deg = Dms.wrap180(deg);
-        const lon = Dms.toDms(deg, format, dp);
-        return lon===null ? '–' : lon + Dms.separator + (deg<0 ? 'W' : 'E');
+        const degWrap = Dms.wrap180(deg);
+        const lon = Dms.toDms(degWrap, format, dp);
+        return lon===null ? '–' : lon + Dms.separator + (degWrap<0 ? 'W' : 'E');
     }
 
 
