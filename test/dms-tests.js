@@ -102,6 +102,10 @@ describe('dms', function() {
         test('toLat rnd-up', () => Dms.toLat(51.19999999999999, 'dms').should.equal('51°12′00″N'));
         test('toLat str',    () => Dms.toLat('51.2', 'dms').should.equal('51°12′00″N'));
         test('toLat xxx',    () => Dms.toLat('xxx', 'dms').should.equal('–'));
+        test('toLat wrapped south', () => Dms.toLat(225, 'd', 0).should.equal('45°S'));
+        test('toLat wrapped north', () => Dms.toLat(-225, 'd', 0).should.equal('45°N'));
+        test('toLon wrapped west',  () => Dms.toLon(190, 'd', 0).should.equal('170°W'));
+        test('toLon wrapped east',  () => Dms.toLon(-190, 'd', 0).should.equal('170°E'));
         test('toLon num',    () => Dms.toLon(0.33, 'dms').should.equal('000°19′48″E'));
         test('toLon str',    () => Dms.toLon('0.33', 'dms').should.equal('000°19′48″E'));
         test('toLon xxx',    () => Dms.toLon('xxx', 'dms').should.equal('–'));
