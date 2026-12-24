@@ -117,6 +117,9 @@ describe('dms', function() {
         test('toDMS rnd-up', () => Dms.toDms(51.19999999999999, 'dms').should.equal('051°12′00″'));
         test('toBrng num',   () => Dms.toBrng(1).should.equal('001.0000°'));
         test('toBrng str',   () => Dms.toBrng('1').should.equal('001.0000°'));
+        test('toBrng 360 digits',  () => Dms.toBrng(10.036).should.equal('010.0360°'));
+        test('toBrng 360 digits',  () => Dms.toBrng(123.36).should.equal('123.3600°'));
+        test('toBrng rnd-up',      () => Dms.toBrng(359.99999).should.equal('0.0000°'));
         test('toBrng xxx',   () => Dms.toBrng('xxx').should.equal('–'));
         test('toLocale',     () => Dms.toLocale('123,456.789').should.equal('123,456.789'));
         test('fromLocale',   () => Dms.fromLocale('51°28′40.12″N').should.equal('51°28′40.12″N'));
