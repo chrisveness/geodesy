@@ -49,6 +49,12 @@ describe('latlon-ellipsoidal-datum', function() {
         test('convert round-trip',      () => new LatLon(53, 1, 50).convertDatum(LatLon.datums.OSGB36).convertDatum(LatLon.datums.ED50).convertDatum(LatLon.datums.WGS84).toString('d', 4, 1).should.equal('53.0000°N, 001.0000°E +50.0m'));
     });
 
+    describe('convert datum (NAD83)', function() {
+        // NGS CORS station GODE; NAD83 as given by PROJ for EPSG:6866 @ epoch 1997.0
+        const gode = new Cartesian(1130773.681, -4831253.619, 3994200.473);
+        test('convert WGS84 -> NAD83', () => gode.toLatLon().convertDatum(LatLon.datums.NAD83).toCartesian().toString(3).should.equal('[1130774.223,-4831255.085,3994200.613]'));
+    });
+
     describe('equals', function() {
         const p1 = new LatLon(51.47788, -0.00147, 1, LatLon.datums.WGS84);
         const p2 = new LatLon(51.47788, -0.00147, 1, LatLon.datums.WGS84);

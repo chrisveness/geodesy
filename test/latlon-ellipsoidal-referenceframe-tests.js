@@ -82,7 +82,7 @@ describe('latlon-ellipsoidal-referenceframe', function() {
         test('chained conversion round-trip', () => {
             const nad83 = new LatLon(0, 0, 0, LatLon.referenceFrames.NAD83);
             const itrf2014 = nad83.convertReferenceFrame(LatLon.referenceFrames.ITRF2014); // goes via ITRF2000
-            itrf2014.convertReferenceFrame(LatLon.referenceFrames.NAD83).toString('d', 8).should.equal('00.00000000°N, 000.00000000°W');
+            itrf2014.convertReferenceFrame(LatLon.referenceFrames.NAD83).toString('d', 8).should.equal('00.00000000°S, 000.00000000°E');
         });
     });
 
@@ -94,6 +94,18 @@ describe('latlon-ellipsoidal-referenceframe', function() {
         // note variations in final decimal for gda94ˣ, gda94ᶻ, gda94ᵠ – difference in rounding and/or Cartesian.toLatLon()?
         const itrf2005ʹ = gda94.convertReferenceFrame(LatLon.referenceFrames.ITRF2005, 2010.4559);
         test('Appendix A roundtrip', () => itrf2005ʹ.toString('dms', 5, 4, true).should.equal('23°40′12.41482″S, 133°53′07.86712″E +603.2562m (ITRF2005@2010.4559)'));
+        // same station using ITRF2008 & ITRF2000 parameters (Table 2), results as PROJ for EPSG:6276 & EPSG:6278
+        const [ x, y, z ] = [ -4052052.3678, 4212836.0411, -2545105.1089 ];
+        const itrf2008 = new Cartesian(x, y, z, LatLon.referenceFrames.ITRF2008, 2010.4559);
+        const itrf2000 = new Cartesian(x, y, z, LatLon.referenceFrames.ITRF2000, 2010.4559);
+        test('ITRF2008->GDA94', () => itrf2008.convertReferenceFrame(LatLon.referenceFrames.GDA94).toString(4).should.equal('[-4052051.7706,4212836.2041,-2545106.0288](GDA94@2010.4559)'));
+        test('ITRF2000->GDA94', () => itrf2000.convertReferenceFrame(LatLon.referenceFrames.GDA94).toString(4).should.equal('[-4052051.7772,4212836.2166,-2545106.0149](GDA94@2010.4559)'));
+    });
+
+    describe('GDA2020 Technical Manual', function() { // sample transformation for ALIC (Alice Springs); GDA2020 is ITRF2014 @ epoch 2020.0
+        const alic = new Cartesian(-4052052.7379, 4212835.9897, -2545104.5898, LatLon.referenceFrames.ITRF2014, 2020.0);
+        // manual gives GDA94 as [-4052051.7643,4212836.2017,-2545106.0245]
+        test('ITRF2014->GDA94', () => alic.convertReferenceFrame(LatLon.referenceFrames.GDA94).toString(1).should.equal('[-4052051.8,4212836.2,-2545106.0](GDA94@2020.0)'));
     });
 
     describe('Proj4 Onsala observatory', function() { // https://github.com/OSGeo/proj.4/blob/2aaf53/test/gie/more_builtins.gie#L357
@@ -105,6 +117,18 @@ describe('latlon-ellipsoidal-referenceframe', function() {
     describe('NGS Data Sheet Meades Ranch', function() { // https://www.ngs.noaa.gov/cgi-bin/ds_mark.prl?PidBox=kg0640
         const nad83_2011 = LatLon.parse('39 13 26.71220(N), 098 32 31.74540(W)', 573.961, LatLon.referenceFrames.NAD83, 2010.0);
         test('cartesian', () => nad83_2011.toCartesian().toString(3).should.equal('[-734972.563,4893188.492,4011982.811](NAD83@2010.0)'));
+    });
+
+    describe('NGS CORS published positions', function() { // noaa-cors-pds.s3.amazonaws.com/coord/coord_14/gode_14.coord.txt, brew_14.coord.txt
+        const { ITRF2014, NAD83 } = LatLon.referenceFrames;
+        const godeItrf = new Cartesian(1130773.681, -4831253.619, 3994200.473, ITRF2014, 2010.0);
+        const godeNad  = new Cartesian(1130774.439, -4831255.072, 3994200.558, NAD83, 2010.0);
+        const brewItrf = new Cartesian(-2112007.224, -3705351.832, 4726827.114, ITRF2014, 2010.0);
+        const brewNad  = new Cartesian(-2112006.406, -3705353.017, 4726827.059, NAD83, 2010.0);
+        test('GODE ITRF2014->NAD83', () => godeItrf.convertReferenceFrame(NAD83).toString(2).should.equal(godeNad.toString(2)));
+        test('GODE NAD83->ITRF2014', () => godeNad.convertReferenceFrame(ITRF2014).toString(2).should.equal(godeItrf.toString(2)));
+        test('BREW ITRF2014->NAD83', () => brewItrf.convertReferenceFrame(NAD83).toString(2).should.equal(brewNad.toString(2)));
+        test('BREW NAD83->ITRF2014', () => brewNad.convertReferenceFrame(ITRF2014).toString(2).should.equal(brewItrf.toString(2)));
     });
 
     describe('EUREF Permanent Network', function() { // epncb.oma.be/_productsservices/coord_trans (tutorial)

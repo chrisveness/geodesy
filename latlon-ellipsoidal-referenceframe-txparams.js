@@ -105,8 +105,8 @@ export default {
                            rates:  [   0.00,    -0.06,   -0.14,  0.01,   0.00,    0.00,    0.02   ] },
 
     'ITRF2000→NAD83':    { epoch: '1997.0', // note NAD83(CORS96)
-                           params: [  995.6, -1901.3,  -521.5,   0.62,  25.915,   9.426,  11.599  ],
-                           rates:  [    0.7,    -0.7,     0.5,  -0.18,   0.067,  -0.757,  -0.051  ] },
+                           params: [  995.6, -1901.3,  -521.5,   0.62, -25.915,  -9.426, -11.599  ],
+                           rates:  [    0.7,    -0.7,     0.5,  -0.18,  -0.067,   0.757,   0.051  ] },
 
     'ITRF2014→ETRF2000': { epoch: '2000.0',
                            params: [   53.7,    51.2,   -55.1,   1.02,   0.891,   5.390,  -8.712  ],
@@ -122,14 +122,14 @@ export default {
                            rates:  [    0.0,     0.0,     0.0,   0.00,   0.081,   0.490,  -0.792  ] },
 
     'ITRF2008→GDA94':    { epoch: '1994.0',
-                           params: [  -84.68,  -19.42,   32.01,  9.710, -0.4254,  2.2578,  2.4015 ],
-                           rates:  [    1.42,    1.34,    0.90,  0.109,  1.5461,  1.1820,  1.1551 ] },
+                           params: [  -84.68,  -19.42,   32.01,  9.710,  0.4254, -2.2578, -2.4015 ],
+                           rates:  [    1.42,    1.34,    0.90,  0.109, -1.5461, -1.1820, -1.1551 ] },
     'ITRF2005→GDA94':    { epoch: '1994.0',
                            params: [  -79.73,   -6.86,   38.03,  6.636,  0.0351, -2.1211, -2.1411 ],
                            rates:  [    2.25,   -0.62,   -0.56,  0.294, -1.4707, -1.1443, -1.1701 ] },
     'ITRF2000→GDA94':    { epoch: '1994.0',
-                           params: [  -45.91,  -29.85,  -20.37,  7.070, -1.6705,  0.4594,  1.9356 ],
-                           rates:  [   -4.66,    3.55,   11.24,  0.249,  1.7454,  1.4868,  1.2240 ] },
+                           params: [  -45.91,  -29.85,  -20.37,  7.070,  1.6705, -0.4594, -1.9356 ],
+                           rates:  [   -4.66,    3.55,   11.24,  0.249, -1.7454, -1.4868, -1.2240 ] },
 };
 /* Note WGS84(G730/G873/G1150) are coincident with ITRF at 10-centimetre level; WGS84(G1674) and
  * ITRF20014 / ITRF2008 ‘are likely to agree at the centimeter level’ (QPS).
@@ -139,6 +139,7 @@ export default {
  * - NAD83: Transforming Positions and Velocities between the International Terrestrial Reference
  *     Frame of 2000 and North American Datum of 1983, Soler & Snay, 2004;
  *     www.ngs.noaa.gov/CORS/Articles/SolerSnayASCE.pdf
+ *     (note sign of rotations for NAD83 reversed from Soler & Snay 2004, as for GDA94 below)
  * - ETRS: etrs89.ensg.ign.fr/memo-V8.pdf / www.euref.eu/symposia/2016SanSebastian/01-02-Altamimi.pdf
  * - GDA:  ITRF to GDA94 coordinate transformations, Dawson & Woods, 2010
  *     (note sign of rotations for GDA94 reversed from Dawson & Woods 2010 as “Australia assumes rotation
