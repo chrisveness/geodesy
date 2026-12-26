@@ -102,6 +102,18 @@ describe('latlon-ellipsoidal-referenceframe', function() {
         // accurate to within 0.02mm
     });
 
+    describe('ITRF2000 transform parameters', function() {
+        // ITRF2014→ITRF2000→X should match ITRF2014→X
+        const tx = LatLon.transformParameters;
+        const at2010 = t => t.params.map((p, i) => p + t.rates[i] * (2010 - t.epoch));
+        for (const itrf of [ 'ITRF97', 'ITRF96', 'ITRF94', 'ITRF93', 'ITRF92', 'ITRF91', 'ITRF90', 'ITRF89', 'ITRF88' ]) {
+            const step1 = at2010(tx['ITRF2014→ITRF2000']), step2 = at2010(tx['ITRF2000→'+itrf]);
+            const chained = step1.map((p, i) => (p + step2[i]).toFixed(2)).join();
+            const direct = at2010(tx['ITRF2014→'+itrf]).map(p => p.toFixed(2)).join();
+            test(itrf, () => chained.should.equal(direct));
+        }
+    });
+
     describe('NGS Data Sheet Meades Ranch', function() { // https://www.ngs.noaa.gov/cgi-bin/ds_mark.prl?PidBox=kg0640
         const nad83_2011 = LatLon.parse('39 13 26.71220(N), 098 32 31.74540(W)', 573.961, LatLon.referenceFrames.NAD83, 2010.0);
         test('cartesian', () => nad83_2011.toCartesian().toString(3).should.equal('[-734972.563,4893188.492,4011982.811](NAD83@2010.0)'));

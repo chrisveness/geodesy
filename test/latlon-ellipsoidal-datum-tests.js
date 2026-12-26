@@ -68,4 +68,11 @@ describe('latlon-ellipsoidal-datum', function() {
         test('toLatLon', () => c.toLatLon().toString().should.equal('45.0000°N, 045.0000°E'));
         test('toLatLon fail', () => should.Throw(function() { c.toLatLon('xx'); }, TypeError, 'unrecognised datum ‘xx’'));
     });
+
+    describe('convert datum (EPSG)', function() {
+        // EPSG:1309 (rotations given in coordinate frame convention) & EPSG:1238 (position vector convention), reversed
+        test('convert WGS84 -> Potsdam', () => new LatLon(50, 9).convertDatum(LatLon.datums.Potsdam).toString('dms', 3).should.equal('50°00′04.115″N, 009°00′03.726″E'));
+        test('convert WGS84 -> WGS72',   () => new LatLon(52, 0).convertDatum(LatLon.datums.WGS72).toString('dms', 3).should.equal('51°59′59.904″N, 000°00′00.554″W'));
+    });
+
 });
