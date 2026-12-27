@@ -206,7 +206,7 @@ class Utm {
      */
     static parse(utmCoord, datum=LatLonEllipsoidal.datums.WGS84) {
         // match separate elements (separated by whitespace)
-        utmCoord = utmCoord.trim().match(/\S+/g);
+        utmCoord = utmCoord.trim().replace(/^(\d{1,2})([NS])\s/i, '$1 $2 ').match(/\S+/g);
 
         if (utmCoord==null || utmCoord.length!=4) throw new Error(`invalid UTM coordinate ‘${utmCoord}’`);
 
