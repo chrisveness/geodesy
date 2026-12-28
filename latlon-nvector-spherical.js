@@ -636,17 +636,14 @@ class LatLonNvectorSpherical {
 
         const n0 = this.toNvector(), n1 = point1.toNvector(), n2 = point2.toNvector(); // n-vectors
 
-        // get vectors representing p0->p1, p0->p2, p1->p2, p2->p1
-        const δ10 = n0.minus(n1), δ12 = n2.minus(n1);
-        const δ20 = n0.minus(n2), δ21 = n1.minus(n2);
+        const gc = n1.cross(n2); // vector representing great circle through p1, p2
 
-        // dot product δ10⋅δ12 tells us if p0 is on p2 side of p1, similarly for δ20⋅δ21
-        const extent1 = δ10.dot(δ12);
-        const extent2 = δ20.dot(δ21);
+        // p0 is on the p2 side of p1 if p1->p0 goes round gc in the same direction as p1->p2,
+        // similarly it is on the p1 side of p2 if p0->p2 does
+        const extent1 = n1.cross(n0).dot(gc);
+        const extent2 = n0.cross(n2).dot(gc);
 
-        const isSameHemisphere = n0.dot(n1)>=0 && n0.dot(n2)>=0;
-
-        return extent1>=0 && extent2>=0 && isSameHemisphere;
+        return extent1>=0 && extent2>=0;
     }
 
 
