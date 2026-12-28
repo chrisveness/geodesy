@@ -296,6 +296,8 @@ describe('latlon-spherical', function() {
         test('dest’n dateline',       () => new LatLon(1, -179).rhumbDestinationPoint(222356, 270).toString().should.equal('01.0000°N, 179.0000°E'));
         test('midpoint',              () => dov.rhumbMidpointTo(cal).toString().should.equal('51.0455°N, 001.5957°E'));
         test('midpoint dateline',     () => new LatLon(1, -179).rhumbMidpointTo(new LatLon(1, 178)).toString().should.equal('01.0000°N, 179.5000°E'));
+        test('midpoint dateline E-W', () => new LatLon(50, -179).rhumbMidpointTo(new LatLon(0, 179)).toString().should.equal('25.0000°N, 179.8922°E'));
+        test('midpoint dateline W-E', () => new LatLon(0, 179).rhumbMidpointTo(new LatLon(50, -179)).toString().should.equal('25.0000°N, 179.8922°E'));
         test('midpoint err',          () => should.Throw(function() { dov.rhumbMidpointTo(false); }, TypeError, 'invalid point ‘false’'));
     });
 
