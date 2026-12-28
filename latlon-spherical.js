@@ -712,7 +712,7 @@ class LatLonSpherical {
         const φ1 = this.lat.toRadians(); let λ1 = this.lon.toRadians();
         const φ2 = point.lat.toRadians(), λ2 = point.lon.toRadians();
 
-        if (Math.abs(λ2 - λ1) > π) λ1 += 2 * π; // crossing anti-meridian
+        if (Math.abs(λ2 - λ1) > π) λ1 += λ2 > λ1 ? 2 * π : -2 * π; // crossing anti-meridian
 
         const φ3 = (φ1 + φ2) / 2;
         const f1 = Math.tan(π / 4 + φ1 / 2);
