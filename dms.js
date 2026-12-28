@@ -213,7 +213,7 @@ class Dms {
      */
     static toBrng(deg, format, dp) {
         const brng =  Dms.toDms(Dms.wrap360(deg), format, dp);
-        return brng===null ? '–' : brng.replace('360', '0');  // just in case rounding took us up to 360°!
+        return brng===null ? '–' : brng.replace(/^360/, '0');  // just in case rounding took us up to 360°!
     }
 
 
