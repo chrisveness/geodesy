@@ -243,10 +243,16 @@ describe('latlon-nvector-spherical', function() {
 
     describe('nearest point', function() {
         test('nearestPointOnSegment antip', () => new LatLon(10, -140).nearestPointOnSegment(new LatLon(0, 20), new LatLon(0, 40)).toString().should.equal('00.0000°N, 020.0000°E'));
+        test('nearestPointOnSegment long',  () => new LatLon(10, 100).nearestPointOnSegment(new LatLon(0, 0), new LatLon(0, 150)).toString().should.equal('00.0000°N, 100.0000°E'));
+        test('nearestPointOnSegment beyond', () => new LatLon(40, 60.5).nearestPointOnSegment(new LatLon(0, 0), new LatLon(0, 60)).toString().should.equal('00.0000°N, 060.0000°E'));
     });
 
     describe('within extent', function() {
         test('isWithinExtent coincident',   () => new LatLon(51, 0).isWithinExtent(new LatLon(51, 1), new LatLon(51, 1)).should.be.false);
+        test('isWithinExtent long',         () => new LatLon(10, 100).isWithinExtent(new LatLon(0, 0), new LatLon(0, 150)).should.be.true);
+        test('isWithinExtent beyond',       () => new LatLon(40, 60.5).isWithinExtent(new LatLon(0, 0), new LatLon(0, 60)).should.be.false);
+        test('isWithinExtent start',        () => new LatLon(51, 1).isWithinExtent(new LatLon(51, 1), new LatLon(52, 2)).should.be.true);
+        test('isWithinExtent end',          () => new LatLon(52, 2).isWithinExtent(new LatLon(51, 1), new LatLon(52, 2)).should.be.true);
     });
 
     describe('triangulate', function() {
