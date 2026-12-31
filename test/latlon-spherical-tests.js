@@ -257,6 +257,13 @@ describe('latlon-spherical', function() {
         test('quadrant area',        () => LatLon.areaOf(polyQuadrant).should.equal(π*R*R));
         test('hemisphere area',      () => LatLon.areaOf(polyHemiE).toFixed(1).should.equal((2*π*R*R).toFixed(1)));
         test('pole area',            () => LatLon.areaOf(polyPole).toFixed(0).should.equal('16063139192'));
+        test('pole area with a repeated vertex', () => {
+            const [ a, b, c ] = polyPole;
+            const area = LatLon.areaOf(polyPole);
+            LatLon.areaOf([ a, a, b, c ]).should.equal(area);
+            LatLon.areaOf([ a, b, b, c ]).should.equal(area);
+            LatLon.areaOf([ a, b, c, a, a ]).should.equal(area);
+        });
         test('concave area',         () => LatLon.areaOf(polyConcave).toFixed(0).should.equal('74042699236'));
     });
 
