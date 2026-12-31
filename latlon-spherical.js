@@ -780,16 +780,18 @@ class LatLonSpherical {
         function isPoleEnclosedBy(p) {
             // TODO: any better test than this?
             let ΣΔ = 0;
-            let prevBrng = p[0].initialBearingTo(p[1]);
+            let firstBrng, prevBrng;
             for (let v=0; v<p.length-1; v++) {
                 const initBrng = p[v].initialBearingTo(p[v+1]);
+                if (isNaN(initBrng)) continue; // coincident vertices have no course
+                if (firstBrng == undefined) firstBrng = prevBrng = initBrng;
                 const finalBrng = p[v].finalBearingTo(p[v+1]);
                 ΣΔ += (initBrng - prevBrng + 540) % 360 - 180;
                 ΣΔ += (finalBrng - initBrng + 540) % 360 - 180;
                 prevBrng = finalBrng;
             }
-            const initBrng = p[0].initialBearingTo(p[1]);
-            ΣΔ += (initBrng - prevBrng + 540) % 360 - 180;
+            if (firstBrng == undefined) return false;
+            ΣΔ += (firstBrng - prevBrng + 540) % 360 - 180;
             // TODO: fix (intermittant) edge crossing pole - eg (85,90), (85,0), (85,-90)
             const enclosed = Math.abs(ΣΔ) < 90; // 0°-ish
             return enclosed;
