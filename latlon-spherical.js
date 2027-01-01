@@ -510,11 +510,11 @@ class LatLonSpherical {
         const θ13 = pathStart.initialBearingTo(this).toRadians();
         const θ12 = pathStart.initialBearingTo(pathEnd).toRadians();
 
-        const δxt = Math.asin(Math.sin(δ13) * Math.sin(θ13-θ12));
+        // Use both components of the projection onto the path's plane: the
+        // cosine alone rounds to 1 for small along-track displacements.
+        const δat = Math.atan2(Math.sin(δ13) * Math.cos(θ13-θ12), Math.cos(δ13));
 
-        const δat = Math.acos(Math.cos(δ13) / Math.abs(Math.cos(δxt)));
-
-        return δat*Math.sign(Math.cos(θ12-θ13)) * R;
+        return δat * R;
     }
 
 

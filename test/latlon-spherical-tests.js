@@ -217,6 +217,17 @@ describe('latlon-spherical', function() {
         test('along-track NW',       () => new LatLon( 1, -1).alongTrackDistanceTo(new LatLon(0, 0), new LatLon(0, 2)).toPrecision(4).should.equal('-1.112e+5')); // eslint-disable-line space-in-parens
 
         test('cross-track coinc',    () => new LatLon(10, 0).crossTrackDistanceTo(new LatLon(10, 0), new LatLon(0, 2)).should.equal(0));
+        test('along-track near the start of an equatorial path', () => {
+            const start = new LatLon(0, 0), end = new LatLon(0, 2);
+            const offset = 1e-7; // around 11 mm along the equator
+            const distance = start.distanceTo(new LatLon(0, offset));
+            new LatLon(1, offset).alongTrackDistanceTo(start, end).should.be.closeTo(distance, 1e-8);
+            new LatLon(1, -offset).alongTrackDistanceTo(start, end).should.be.closeTo(-distance, 1e-8);
+        });
+        test('along-track beyond a quarter circle', () => {
+            const start = new LatLon(0, 0), end = new LatLon(0, 2);
+            new LatLon(30, 120).alongTrackDistanceTo(start, end, 1).should.be.closeTo(2*Math.PI/3, 1e-14);
+        });
         test('along-track coinc',    () => new LatLon(10, 0).alongTrackDistanceTo(new LatLon(10, 0), new LatLon(0, 2)).should.equal(0));
         test('cross-track (fail)',   () => should.Throw(function() { new LatLon(0, 0).crossTrackDistanceTo(null, 0); }, TypeError, 'invalid (null) point'));
         test('cross-track (fail)',   () => should.Throw(function() { new LatLon(0, 0).crossTrackDistanceTo(new LatLon(0, 0), 'x'); }, TypeError, 'invalid point ‘x’'));
